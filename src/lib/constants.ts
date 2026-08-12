@@ -7,7 +7,6 @@ import {
   SiAstro,
   SiTailwindcss,
   SiGithub,
-  SiLinkedin,
   SiInstagram,
   SiFigma,
   SiOpencv,
@@ -27,7 +26,6 @@ import {
   SiNetlify,
   SiRender,
   SiCloudflare,
-  SiTwilio,
   SiArduino,
   SiRaspberrypi,
   SiTypescript,
@@ -41,7 +39,6 @@ import {
   SiVite,
   SiChainlink,
   SiTensorflow,
-  SiCss3,
   SiDjango,
   SiDocker,
   SiExpress,
@@ -53,7 +50,6 @@ import {
   SiMysql,
   SiPostman,
   SiLangchain,
-  SiAmazonwebservices,
   SiGooglecloud,
   SiGooglecolab,
   SiFacebook,
@@ -65,6 +61,8 @@ import {
   FaGlobe,
   FaLayerGroup,
   FaServer,
+  FaLinkedin,
+  FaAws,
 } from "react-icons/fa";
 import { HiMiniCpuChip, HiMiniCommandLine } from "react-icons/hi2";
 import { image } from "framer-motion/client";
@@ -91,7 +89,7 @@ export const SITE_CONFIG = {
     {
       text: "LinkedIn",
       href: "https://www.linkedin.com/in/therishikapadia/",
-      icon: SiLinkedin,
+      icon: FaLinkedin,
     },
     {
       text: "Instagram",
@@ -158,7 +156,7 @@ export const SITE_CONTENT = {
   ],
 
   platforms: [
-    { name: "AWS", icon: SiAmazonwebservices },
+    { name: "AWS", icon: FaAws },
     { name: "GCP", icon: SiGooglecloud },
     { name: "Colab", icon: SiGooglecolab },
     {name:"Vercel", icon :SiVercel},
@@ -196,6 +194,22 @@ export const SITE_CONTENT = {
 
   ],
   projects: [
+    {
+      name: "The Clever Corners",
+      description:
+        "Luxury interior design studio website featuring interactive portfolio galleries, turnkey service showcases, and custom estimation tools.",
+      category: "Frontend",
+      image: "/projects/clevercorners.png",
+      url: "",
+      hosted_url: "https://theclevercorners.com",
+      technologies: [
+        { name: "Next.js", icon: SiNextdotjs },
+        { name: "React", icon: SiReact },
+        { name: "Tailwind CSS", icon: SiTailwindcss },
+        { name: "Framer Motion", icon: SiFramer },
+        { name: "TypeScript", icon: SiTypescript },
+      ],
+    },
     {
       name: "WordWars",
       description:

@@ -184,15 +184,17 @@ function ProjectCard({ project }: ProjectCardProps) {
           )}
 
           <div className="mt-6 flex gap-5 text-[#0a0a0a] dark:text-white">
-            <Link
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-primary dark:hover:text-primary-light"
-            >
-              Source
-              <FaArrowUpRightFromSquare className="size-4 inline-block" />
-            </Link>
+            {url && (
+              <Link
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-primary dark:hover:text-primary-light"
+              >
+                Source
+                <FaArrowUpRightFromSquare className="size-4 inline-block" />
+              </Link>
+            )}
 
             {hosted_url && !hosted_url.includes("github.com") && (
               <Link
