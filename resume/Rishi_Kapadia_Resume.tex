@@ -1,0 +1,134 @@
+% Resume for Rishi Kapadia. Compiles with pdfLaTeX (Overleaf) or Tectonic.
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}
+  {\vspace{-6pt}\scshape\raggedright\large}
+  {}{0em}{}[\color{black}\titlerule\vspace{-4pt}]
+
+\hypersetup{pdftitle={Rishi Kapadia - Resume},pdfauthor={Rishi Kapadia}}
+
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-5pt}
+}
+\newcommand{\resumeProject}[3]{\item \small\textbf{#1 $|$ #2 \enspace #3}\vspace{-3pt}}
+\newcommand{\listStart}{\begin{itemize}[leftmargin=0.12in,label={},itemsep=1pt,topsep=3pt]}
+\newcommand{\listEnd}{\end{itemize}\vspace{-4pt}}
+\newcommand{\itemsStart}{\begin{itemize}[leftmargin=0.18in,label={--},itemsep=0pt,topsep=1pt,parsep=1pt]}
+\newcommand{\itemsEnd}{\end{itemize}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge \scshape Rishi Kapadia} \\ \vspace{3pt}
+  Maninagar, Ahmedabad \\ \vspace{1pt}
+  \small +91 9624052569 $|$
+  \href{mailto:rishikapadia05@gmail.com}{rishikapadia05@gmail.com} $|$
+  \href{https://linkedin.com/in/therishikapadia}{LinkedIn} $|$
+  \href{https://github.com/therishikapadia}{GitHub} $|$
+  \href{https://rishi-psi.vercel.app}{Portfolio}
+\end{center}
+\vspace{-6pt}
+
+\section{Education}
+\listStart
+  \resumeSubheading{LJIET}{Aug 2024 -- May 2027 (Expected)}
+    {B.E. in Computer Science and Engineering}{Ahmedabad, Gujarat}
+  \resumeSubheading{LJ Polytechnic}{Aug 2021 -- May 2024}
+    {Diploma in Computer Engineering}{Ahmedabad, Gujarat}
+\listEnd
+
+\section{Experience}
+\listStart
+  \resumeSubheading{Freelance Full-Stack Developer}{}
+    {Paid client projects}{Ahmedabad, Gujarat}
+  \vspace{3pt}
+  \resumeProject{All Metal Components}{Next.js, TypeScript, Payload CMS, PostgreSQL}{[\href{https://www.allmetalcomponents.com}{Live}]}
+  \itemsStart
+    \resumeItem{Built the website and catalog for a metal parts manufacturer, covering 162 products in 10 categories.}
+    \resumeItem{Set up Payload CMS so product and content edits go live without a redeploy.}
+    \resumeItem{Developed a quote request flow with private drawing uploads, rate limiting, and spam protection.}
+  \itemsEnd
+  \resumeProject{The Clever Corners}{Next.js, TypeScript, Tailwind CSS}{[\href{https://theclevercorners.com}{Live}]}
+  \itemsStart
+    \resumeItem{Built the website for an interior design studio, with project galleries, service pages, and inquiry forms.}
+    \resumeItem{Created a 5-step estimate form that collects project type, scope, and contact details from new leads.}
+  \itemsEnd
+\listEnd
+
+\section{Projects}
+\listStart
+  \resumeProject{Billu}{Next.js, TypeScript, Capacitor, PostgreSQL, Drizzle}{[\href{https://billu-lyart.vercel.app}{Live}] [\href{https://github.com/therishikapadia/Billu}{GitHub}]}
+  \itemsStart
+    \resumeItem{Architected an offline-first GST billing app with local caching, backed by Neon PostgreSQL and Drizzle ORM.}
+    \resumeItem{Modelled GST invoicing end to end: CGST/SGST vs. IGST, discounts, HSN/SAC codes, and UPI QR payments.}
+    \resumeItem{Designed a touch-first UI with a tablet live-preview editor, PDF export, and native sharing via Capacitor.}
+  \itemsEnd
+  \resumeProject{AttendEase}{React, Flask, PostgreSQL, Tailwind CSS}{[\href{https://attendease-plum.vercel.app/}{Live}] [\href{https://github.com/therishikapadia/AttendEase}{GitHub}]}
+  \itemsStart
+    \resumeItem{Built an attendance platform with role-based access for department heads, coordinators, and faculty.}
+    \resumeItem{Automated daily absentee reports as PDFs generated from attendance records.}
+  \itemsEnd
+  \resumeProject{WordWars}{React, Flask, Socket.IO, MongoDB}{[\href{https://wordwars-bay.vercel.app/}{Live}] [\href{https://github.com/therishikapadia/WordWars}{GitHub}]}
+  \itemsStart
+    \resumeItem{Engineered a real-time multiplayer typing game with shared rooms and synchronized starts over Socket.IO.}
+    \resumeItem{Added word-count and timed modes with live WPM, accuracy, and leaderboard updates.}
+  \itemsEnd
+  \resumeProject{Document Q\&A (RAG)}{Python, FastAPI, Streamlit, FAISS, Ollama}{[\href{https://github.com/therishikapadia/RAG}{GitHub}]}
+  \itemsStart
+    \resumeItem{Built a local RAG app that answers questions about uploaded PDF, DOCX, and TXT files.}
+    \resumeItem{Implemented BGE-M3 embeddings, FAISS vector search, and token-by-token answer streaming.}
+  \itemsEnd
+\listEnd
+
+\section{Technical Skills}
+{\small
+\textbf{Languages:} JavaScript, TypeScript, Python, SQL \\
+\textbf{Frontend:} React.js, Next.js, Tailwind CSS, HTML5, CSS3 \\
+\textbf{Backend:} Node.js, Express.js, Flask, FastAPI, REST APIs, Socket.IO \\
+\textbf{Databases \& ORM:} PostgreSQL, MongoDB, Drizzle ORM \\
+\textbf{Tools \& Platforms:} Git, GitHub, Postman, Vercel, Payload CMS, Capacitor
+\par}
+
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in,itemsep=0pt,topsep=2pt,parsep=1pt]
+  \resumeItem{Building Generative AI-Powered Applications with Python (IBM)}
+  \resumeItem{Operating Systems (BITS Pilani)}
+  \resumeItem{Supervised Machine Learning: Regression \& Classification; Advanced Learning Algorithms (DeepLearning.AI)}
+\end{itemize}
+
+\end{document}

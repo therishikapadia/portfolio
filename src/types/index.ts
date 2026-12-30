@@ -1,11 +1,3 @@
-import {
-  CodeXmlIcon,
-  Globe,
-  GraduationCapIcon,
-} from "lucide-react";
-import { GiMoneyStack } from "react-icons/gi";
-import { RiUserCommunityFill } from "react-icons/ri";
-
 export interface SiteConfig extends Navbar {
   title: string;
   description: string;
@@ -42,11 +34,11 @@ export type SkillProp = string | { name: string; icon: React.ElementType };
 
 export interface Skills {
   languages: SkillProp[];
-  libraries: SkillProp[];
-  frameworks: SkillProp[];
+  frontend: SkillProp[];
+  backend: SkillProp[];
   databases: SkillProp[];
+  AI: SkillProp[];
   tools: SkillProp[];
-  platforms: SkillProp[];
 }
 
 export interface Socials {
@@ -58,6 +50,7 @@ export interface Socials {
 export interface Projects {
   name: string;
   description: string;
+  highlights?: string[];
   category: string | string[];
   image: string;
   url: string;
@@ -71,39 +64,19 @@ export interface Education {
   position: string;
   start: string;
   link: string;
-  logo: string;
   end: string;
 }
 
-export const iconMap = {
-  code: CodeXmlIcon,
-  education: GraduationCapIcon,
-  community: RiUserCommunityFill,
-  finance: GiMoneyStack,
-  operations: Globe,
-} as const;
+export interface Certification {
+  name: string;
+  issuer: string;
+}
 
-export type ExperiencePositionIconType = keyof typeof iconMap;
-
-export type ExperiencePositionItemType = {
-  id: string;
-  title: string;
-  employmentPeriod: string;
-  employmentType?: string;
-  description?: string;
-  icon?: string;
-  skills?: string[];
-  isExpanded?: boolean;
-};
-
-export type Experience = {
-  id: string;
-  companyName: string;
-  companyLink: string;
-  companyLogo?: string;
-  positions: ExperiencePositionItemType[];
-  isCurrentEmployer?: boolean;
-};
+export interface Experience {
+  client: string;
+  link: string;
+  points: string[];
+}
 
 export interface Contact {
   email: string;

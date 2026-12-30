@@ -37,7 +37,7 @@ export default function Footer() {
             whileInView="visible"
             viewport={{ once: true }}
             className="mx-auto max-w-[600px] text-lg md:text-xl">
-            Having any questions or just want to say hello?
+            Hiring, or have a project in mind? Send me an email.
             <br />
             <Link
               href={`mailto:${SITE_CONFIG.contact.email}`}
@@ -45,7 +45,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="text-blue-500 hover:underline"
             >
-              Email
+              {SITE_CONFIG.contact.email}
             </Link>
           </MotionP>
         </div>

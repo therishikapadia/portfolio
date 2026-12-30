@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Section from "@/components/Section";
 import type { Education } from "@/types";
 import Link from "next/link";
@@ -35,25 +34,23 @@ export default function Education({ education }: Props) {
         viewport={{ once: true }}
     >
       <Section text="Education" href="education">
-        {education.map(({ name, position, start, end, link, logo }) => (
+        {education.map(({ name, position, start, end, link }) => (
           <MotionDiv
             key={name}
             viewport={{ once: true }}
             variants={fadeInUp}
             className="mb-10 last:mb-0"
           >
-            <div className="mb-1.5 flex items-center gap-3">
-              <Link href={link} target="_blank" rel="noopener noreferrer">
-                <Image
-                  src={`https://images.weserv.nl/?url=${logo}&output=webp`}
-                  alt={name ?? ""}
-                  width={100}
-                  height={100}
-                  className="rounded-full shrink-0 object-contain"
-                />
+            <h3 className="mb-1.5 text-lg font-semibold">
+              <Link
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                {name}
               </Link>
-              <h3 className="text-lg font-semibold">{name}</h3>
-            </div>
+            </h3>
 
             <div className="flex flex-col items-start text-[#0a0a0a] dark:text-white">
               <span className="text-lg">{position}</span>

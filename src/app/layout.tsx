@@ -1,45 +1,34 @@
 import { Metadata } from "next";
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
+import { SITE_CONFIG } from "@/lib/constants";
 import { ThemeProvider } from "@/app/theme-provider";
 
 import "./globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Rishi Kapadia — Developer | Builder | Problem Solver",
-  description:
-    "Full-stack developer passionate about building fast, intuitive digital experiences. I blend strong fundamentals in web development, AI, and core CS concepts to craft impactful products—from scalable MERN apps to intelligent tools powered by automation and LLMs",
-  authors: [{ name: "Rishi Kapadia", url: "" }],
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: SITE_CONFIG.title,
+  description: SITE_CONFIG.description,
+  authors: [{ name: SITE_CONFIG.author, url: SITE_CONFIG.url }],
   openGraph: {
-    title: "Rishi Kapadia — Developer | Builder | Problem Solver",
-    description:
-      "Full-stack developer passionate about building fast, intuitive digital experiences. I blend strong fundamentals in web development, AI, and core CS concepts to craft impactful products—from scalable MERN apps to intelligent tools powered by automation and LLMs",
-    siteName: "Rishi Kapadia — Developer | Builder | Problem Solver",
-    url: "",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    siteName: SITE_CONFIG.author,
+    url: "/",
     type: "website",
-    images: [
-      {
-        url: "/assets/og.webp",
-        width: 1200,
-        height: 630,
-        alt: "Rishi Kapadia Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rishi Kapadia — Developer | Builder | Problem Solver",
-    description:
-      "Full-stack developer passionate about building fast, intuitive digital experiences. I blend strong fundamentals in web development, AI, and core CS concepts to craft impactful products—from scalable MERN apps to intelligent tools powered by automation and LLMs.",
-    images: ["/assets/logo.svg"],
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
   },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-  }
+  },
 };
-
 
 const drukwide = localFont({
   src: "../components/fonts/Druk-Super-Trial.otf",

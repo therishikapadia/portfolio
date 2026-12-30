@@ -2,14 +2,14 @@ import { Variants } from "framer-motion";
 import { MotionDiv, MotionSection, MotionH1, MotionP } from "@/components/Framer";
 import RotatingText from "@/components/ui/RotatingText";
 import Image from "next/image";
-import Timezone from "@/components/TimeZone"
+import { SITE_CONFIG } from "@/lib/constants";
 
 interface Props {
   name: string;
   image: string;
   specialty: string[];
   summary: string;
-  currentWork?: string;
+  availability: string;
   location: string;
 }
 
@@ -38,7 +38,7 @@ export default function Hero({
   image,
   specialty,
   summary,
-  currentWork,
+  availability,
   location
 }: Props) {
 
@@ -49,18 +49,18 @@ export default function Hero({
       whileInView="visible"
       viewport={{ once: true }}
       variants={containerVariants}
-      className="py-12 text-[#0a0a0a] md:py-20 dark:text-white"
+      className="pt-6 pb-4 text-[#0a0a0a] md:pt-8 dark:text-white"
     >
       <MotionDiv
         viewport={{ once: true }}
         variants={fadeInUp} className="flex justify-center">
-        <div className="mb-4 inline-block flex-shrink-0 rotate-[5deg] bg-[#0a0a0a] p-4 sm:mb-6 md:h-80 md:w-64 md:rotate-[7deg] dark:bg-white">
+        <div className="mb-4 inline-block flex-shrink-0 rotate-[5deg] bg-[#0a0a0a] p-3 sm:mb-6 md:h-44 md:w-40 md:rotate-[7deg] dark:bg-white">
           <Image
             src={`https://images.weserv.nl/?url=${image}&output=webp`}
             width={190}
             height={190}
             alt={name ?? ""}
-            className="object-cover md:h-full md:w-full"
+            className="size-32 object-cover md:size-full"
           />
         </div>
       </MotionDiv>
@@ -100,23 +100,37 @@ export default function Hero({
         <MotionDiv
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="flex flex-col items-center justify-center gap-1 text-[#0a0a0a] dark:text-white"
+          className="flex flex-wrap items-center justify-center gap-3"
         >
-          <div className="text-center sm:text-left">
-            <span className="font-medium text-neutral-500 dark:text-neutral-400">
-              
-            </span>
-            <span className="ml-1 font-semibold">{currentWork ?? "…"}</span>
-          </div>
+          <a
+            href="#projects"
+            className="rounded-full bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
+          >
+            View projects
+          </a>
+          <a
+            href={SITE_CONFIG.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-neutral-300 px-6 py-3 font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          >
+            Resume
+          </a>
+          <a
+            href={`mailto:${SITE_CONFIG.contact.email}`}
+            className="rounded-full border border-neutral-300 px-6 py-3 font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          >
+            Email me
+          </a>
         </MotionDiv>
 
-        <MotionDiv
+        <MotionP
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="flex flex-col items-center gap-2 text-sm sm:flex-row sm:items-center sm:justify-center sm:gap-2 sm:text-base"
+          className="mt-5 text-sm text-neutral-600 dark:text-neutral-400"
         >
-          <Timezone timezone="Asia/Kolkata" location={location} />
-        </MotionDiv>
+          {availability} · {location}
+        </MotionP>
       </MotionDiv>
     </MotionSection>
   );
