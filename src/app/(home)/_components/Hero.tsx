@@ -49,12 +49,12 @@ export default function Hero({
       whileInView="visible"
       viewport={{ once: true }}
       variants={containerVariants}
-      className="pt-6 pb-4 text-[#0a0a0a] md:pt-8 dark:text-white"
+      className="pt-6 pb-4 text-[#0a0a0a] md:pt-4 dark:text-white"
     >
       <MotionDiv
         viewport={{ once: true }}
         variants={fadeInUp} className="flex justify-center">
-        <div className="mb-4 inline-block flex-shrink-0 rotate-[5deg] bg-[#0a0a0a] p-3 sm:mb-6 md:h-44 md:w-40 md:rotate-[7deg] dark:bg-white">
+        <div className="mb-4 inline-block flex-shrink-0 rotate-[5deg] bg-[#0a0a0a] p-3 sm:mb-3 md:h-36 md:w-32 md:rotate-[7deg] dark:bg-white">
           <Image
             src={`https://images.weserv.nl/?url=${image}&output=webp`}
             width={190}
@@ -93,7 +93,7 @@ export default function Hero({
         <MotionP
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="mb-5 text-lg font-normal sm:mb-8 md:text-xl">
+          className="mb-5 text-lg font-normal sm:mb-5 md:text-xl">
           {summary}
         </MotionP>
 
@@ -127,7 +127,7 @@ export default function Hero({
         <MotionP
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="mt-5 text-sm text-neutral-600 dark:text-neutral-400"
+          className="mt-3 text-sm text-neutral-600 dark:text-neutral-400"
         >
           {availability} · {location}
         </MotionP>
